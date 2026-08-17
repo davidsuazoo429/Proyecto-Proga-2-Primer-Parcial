@@ -4,7 +4,10 @@
  * and open the template in the editor.
  */
 package proyectoprogra2_1par;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public abstract class Pieza {
 
     protected Equipo equipo;

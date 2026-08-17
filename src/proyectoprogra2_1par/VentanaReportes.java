@@ -8,7 +8,10 @@ package proyectoprogra2_1par;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class VentanaReportes extends JDialog {
 
     private final Color COLOR_FONDO = new Color(18, 15, 20);

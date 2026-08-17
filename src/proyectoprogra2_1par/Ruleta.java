@@ -5,7 +5,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.function.Consumer;
 import javax.swing.*;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class Ruleta extends JPanel {
     private double anguloActual = 0.0;
     private Timer timerAnimacion;

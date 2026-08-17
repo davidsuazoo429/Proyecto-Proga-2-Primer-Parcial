@@ -4,7 +4,10 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class VentanaPrincipal extends JFrame {
 
     private JLabel lblTurno;

@@ -7,7 +7,10 @@ import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class Tablero extends JPanel {
 
     private final int FILAS = 6;
@@ -352,7 +355,7 @@ public class Tablero extends JPanel {
             return;
         }
 
-        // 4. ABSORCIÓN DE SANGRE (VAMPIRO)
+        // 4. ABSORICION DE SANGRE 
         if (modoAccion == ModoAccion.ABSORBER_SANGRE && piezaSeleccionada instanceof Vampiro) {
             if (piezaClickeada != null && !piezaClickeada.getEquipo().equals(equipoActual)) {
                 if (esCasillaAdyacente(piezaSeleccionada.getFila(), piezaSeleccionada.getColumna(), f, c)) {
@@ -402,7 +405,7 @@ public class Tablero extends JPanel {
                             + ") se movió a [" + (f + 1) + "," + (c + 1) + "].");
 
                     piezaSeleccionada = null;
-                    cambiarTurno(); // Cambia turno una sola vez al mover
+                    cambiarTurno(); 
                 } else {
                     piezaSeleccionada = null;
                 }
@@ -412,7 +415,6 @@ public class Tablero extends JPanel {
                 if (piezaSeleccionada.esAtaqueValido(f, c) && esCaminoDespejado(piezaSeleccionada.getFila(), piezaSeleccionada.getColumna(), f, c)) {
                     ejecutarAtaqueNormal(piezaSeleccionada, piezaClickeada, f, c);
                     piezaSeleccionada = null;
-                    // Solo cambia el turno si la partida no ha terminado
                     if (!verificarCondicionVictoria()) {
                         cambiarTurno();
                     }
@@ -591,16 +593,13 @@ public class Tablero extends JPanel {
                 }
                 g2.fillRect(x, y, tamCasilla, tamCasilla);
 
-                // 1. Resaltar pieza seleccionada
                 if (piezaSeleccionada != null && piezaSeleccionada.getFila() == f && piezaSeleccionada.getColumna() == c) {
                     g2.setColor(COLOR_SELECCION);
                     g2.fillRect(x, y, tamCasilla, tamCasilla);
                 } 
-                // 2. Resaltar opciones de acción
                 else if (piezaSeleccionada != null) {
                     Pieza destino = matrizTablero[f][c];
 
-                    // MODO INVOCAR ZOMBIE (Azul en casillas vacías)
                     if (modoAccion == ModoAccion.INVOCAR_ZOMBIE) {
                         if (destino == null) {
                             g2.setColor(COLOR_INVOCAR_VALIDO);
@@ -609,7 +608,6 @@ public class Tablero extends JPanel {
                             g2.drawRect(x + 1, y + 1, tamCasilla - 2, tamCasilla - 2);
                         }
                     } 
-                    // MODO LANZA A DISTANCIA (Naranja en enemigos a 2 casillas)
                     else if (modoAccion == ModoAccion.LANZA_MUERTE) {
                         if (destino != null && !destino.getEquipo().equals(piezaSeleccionada.getEquipo()) && esRangoLanza(piezaSeleccionada.getFila(), piezaSeleccionada.getColumna(), f, c)) {
                             g2.setColor(COLOR_LANZA_VALIDO);
@@ -618,7 +616,6 @@ public class Tablero extends JPanel {
                             g2.drawRect(x + 1, y + 1, tamCasilla - 2, tamCasilla - 2);
                         }
                     } 
-                    // MODO ABSORBER SANGRE (Morado en enemigos adyacentes)
                     else if (modoAccion == ModoAccion.ABSORBER_SANGRE) {
                         if (destino != null && !destino.getEquipo().equals(piezaSeleccionada.getEquipo()) && esCasillaAdyacente(piezaSeleccionada.getFila(), piezaSeleccionada.getColumna(), f, c)) {
                             g2.setColor(COLOR_ABSORBER_VALIDO);
@@ -627,7 +624,6 @@ public class Tablero extends JPanel {
                             g2.drawRect(x + 1, y + 1, tamCasilla - 2, tamCasilla - 2);
                         }
                     } 
-                    // MODO NORMAL (Verde para mover, Rojo para atacar con camino despejado)
                     else {
                         if (destino == null && piezaSeleccionada.esMovimientoValido(f, c) && esCaminoDespejado(piezaSeleccionada.getFila(), piezaSeleccionada.getColumna(), f, c)) {
                             g2.setColor(COLOR_MOVIMIENTO_VALIDO);
@@ -643,7 +639,6 @@ public class Tablero extends JPanel {
                     }
                 }
 
-                // Dibujar imagen de la pieza
                 Pieza p = matrizTablero[f][c];
                 if (p != null && p.estaViva()) {
                     dibujarPieza(g2, p, x, y, tamCasilla);

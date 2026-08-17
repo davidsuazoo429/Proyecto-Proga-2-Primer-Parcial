@@ -7,7 +7,10 @@ package proyectoprogra2_1par;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class Necromante extends Pieza {
 
     private List<Zombie> zombiesInvocados;

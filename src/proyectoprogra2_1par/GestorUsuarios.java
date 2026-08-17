@@ -15,22 +15,19 @@ public class GestorUsuarios {
     private static int cantidadUsuarios = 0;
     private static Jugador usuarioLogueado = null;
 
-    // Arreglo para el historial de partidas
     private static String[] historialPartidas = new String[200];
     private static int cantidadHistorial = 0;
 
-    // Método para verificar si existe al menos una cuenta creada
     public static boolean hayCuentasRegistradas() {
         return cantidadUsuarios > 0;
     }
 
-    // Método para registrar usuario
     public static boolean registrarUsuario(String username, String password) {
         if (buscarUsuario(username) != null) {
-            return false; // El usuario ya existe
+            return false; 
         }
         if (password.length() != 5) {
-            return false; // La contraseña DEBE ser de exactamente 5 caracteres
+            return false; 
         }
         if (cantidadUsuarios < usuarios.length) {
             usuarios[cantidadUsuarios++] = new Jugador(username, password);
@@ -49,7 +46,7 @@ public class GestorUsuarios {
         return null;
     }
 
-    // Iniciar Sesión
+    
     public static boolean iniciarSesion(String username, String password) {
         Jugador u = buscarUsuario(username);
         if (u != null && u.isActivo() && u.getPassword().equals(password)) {
@@ -67,7 +64,6 @@ public class GestorUsuarios {
         usuarioLogueado = null;
     }
 
-    // Guardar resultado de una partida
     public static void agregarHistorial(String logPartida) {
         if (cantidadHistorial < historialPartidas.length) {
             historialPartidas[cantidadHistorial++] = logPartida;
@@ -77,7 +73,6 @@ public class GestorUsuarios {
         String log = j1 + " vs " + j2 + " ( " + doradasTomadas + "-" + rojasTomadas + " )";
         agregarHistorial(log);
 
-        // Sumar 3 puntos al ganador para el Ranking
         Jugador ganador = buscarUsuario(usernameGanador);
         if (ganador != null) {
             ganador.agregarPuntos(3);
@@ -115,7 +110,6 @@ public class GestorUsuarios {
         }
         return listaUsuarios;
     }
-    // Obtener arreglo de ranking ordenado de mayor a menor punto
     public static Jugador[] getRanking() {
         int activos = 0;
         for (int i = 0; i < cantidadUsuarios; i++) {

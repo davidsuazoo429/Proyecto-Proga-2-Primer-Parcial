@@ -2,6 +2,10 @@
 package proyectoprogra2_1par;
 
 import javax.swing.SwingUtilities;
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class Proyectoprogra2_1par {
 
 

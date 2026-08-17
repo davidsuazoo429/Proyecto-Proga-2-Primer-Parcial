@@ -8,7 +8,10 @@ package proyectoprogra2_1par;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-
+/**
+ *
+ * @author David Suazo Palao
+ */
 public class VentanaLogin extends JFrame {
     private JTextField txtUsuario;
     private JPasswordField txtPassword;
@@ -291,7 +294,6 @@ public class VentanaLogin extends JFrame {
             JOptionPane.showMessageDialog(this, "¡Cuenta creada con éxito! Ya puedes iniciar sesión.");
             txtUsuario.setText("");
             txtPassword.setText("");
-            // ✅ Regresa al menú principal sin lanzar ClassCastException
             cambiarVista("MENU"); 
         } else {
             JOptionPane.showMessageDialog(this, "El nombre de usuario ya está ocupado.", "Error de Registro", JOptionPane.ERROR_MESSAGE);
